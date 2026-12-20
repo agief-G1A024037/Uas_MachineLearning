@@ -36,8 +36,12 @@ const { chromium } = require("playwright"),
     await page.click(".breakdown summary");
     assert((await page.innerText("#cost-formula")).includes("554.942"));
     assert((await page.innerText("#purchase-total")).includes("122.550"));
+    assert.equal(await page.locator("#purchase-rows tr").count(), 5);
+    assert((await page.innerText("#budget-formula")).includes("612.748"));
+    assert((await page.locator("#purchase-rows tr").first().innerText()).includes("122.550"));
     await page.uncheck("#buffer");
     assert((await page.innerText("#reserve-formula")).includes("Rp0"));
+    assert((await page.locator("#purchase-rows tr").first().innerText()).includes("110.988"));
     await page.check("#buffer");
     await page.click("#reveal");
     console.log(await page.innerText("#actual"));
@@ -45,8 +49,10 @@ const { chromium } = require("playwright"),
     await page.click("#buffer");
     await page.fill("#kg", "0");
     assert.equal(await page.innerText("#total"), "—");
+    assert((await page.innerText("#purchase-rows")).includes("belum valid"));
     await page.fill("#kg", "5");
-    await page.click("#about");
+    await page.click("#panel-evaluation");
+    assert(await page.locator("#evaluation-title").isVisible());
     await page.click("#fail");
     console.log(await page.innerText("#actual"));
     await page.click("#home");

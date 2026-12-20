@@ -114,6 +114,18 @@ function update() {
     : "—";
   $("total").textContent = ok ? rp(total) : "—";
   const kgText = ok ? kg.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "";
+  const perKg = ok ? (kg / 5).toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "";
+  $("budget-formula").textContent = ok
+    ? "Total anggaran = (harga prediksi/kg + cadangan/kg) × total kg. " +
+      "(" + rp(pred) + " + " + rp(extra) + ") × " + kgText + " ≈ " + rp(total) + "."
+    : "Masukkan jumlah kg yang valid untuk melihat rincian.";
+  $("purchase-rows").innerHTML = ok
+    ? Array.from({ length: 5 }, (_, i) =>
+        "<tr><th scope=\"row\">" + (i + 1) + "</th><td>" + perKg +
+        "</td><td>" + rp(pred) + "</td><td>" + rp(pred * kg / 5) +
+        "</td><td>" + rp(extra * kg / 5) + "</td><td>" + rp(total / 5) + "</td></tr>"
+      ).join("")
+    : '<tr><td colspan="6">Jumlah kg belum valid.</td></tr>';
   $("cost-formula").textContent = ok ? rp(pred) + "/kg × " + kgText + " kg ≈ " + rp(kg * pred) : "Masukkan jumlah kg yang valid.";
   $("reserve-formula").textContent = ok ? rp(extra) + "/kg × " + kgText + " kg ≈ " + rp(kg * extra) : "—";
   $("purchase-total").textContent = ok ? rp(total / 5) + " (termasuk cadangan jika aktif)" : "—";
@@ -203,6 +215,10 @@ function tab(about) {
 }
 $("home").onclick = () => tab(false);
 $("about").onclick = () => tab(true);
+$("panel-evaluation").onclick = () => {
+  tab(true);
+  $("evaluation-title").focus();
+};
 $("fail").onclick = () => {
   choose(DATA.dates.indexOf("2023-10-25"));
   tab(false);

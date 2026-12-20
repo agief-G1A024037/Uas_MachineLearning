@@ -451,3 +451,32 @@ img {
 .breakdown dt { font-weight: 600; margin-top: 10px; }
 .breakdown dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .panel .breakdown p { margin: 10px 0 0; font-size: 13px; }
+.purchase-scroll {
+  margin-top: 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 8px;
+}
+.purchase-table {
+  font-size: 12px;
+  margin: 0;
+}
+.purchase-table caption {
+  text-align: left;
+  padding: 8px;
+  font-weight: 600;
+}
+.purchase-table th,
+.purchase-table td {
+  padding: 8px;
+  border-color: #ffffff38;
+}
+.panel-link {
+  color: #d2f8aa;
+  border: 1px solid #ffffff60;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.panel-link:hover:not(:disabled) {
+  background: #ffffff18;
+  color: white;
+}

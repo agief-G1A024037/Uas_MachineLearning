@@ -107,13 +107,32 @@
             <p id="explain"></p>
             <details class="breakdown">
               <summary>Rincian perhitungan</summary>
+              <p id="budget-formula"></p>
               <dl>
                 <dt>Estimasi biaya</dt><dd id="cost-formula"></dd>
                 <dt>Cadangan</dt><dd id="reserve-formula"></dd>
                 <dt>Total per pembelian</dt><dd id="purchase-total"></dd>
               </dl>
               <p>Cadangan per kg dihitung dari persentil ke-90 selisih harga aktual dan prediksi pada validasi 2022. Nilai cadangan tetap selama simulasi. Angka tampilan dibulatkan.</p>
+              <div class="scroll purchase-scroll" tabindex="0" role="region" aria-label="Rincian lima transaksi, dapat digulir">
+                <table class="purchase-table">
+                  <caption>Rincian lima transaksi</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Ke</th>
+                      <th scope="col">Kg</th>
+                      <th scope="col">Harga/kg</th>
+                      <th scope="col">Subtotal</th>
+                      <th scope="col">Cadangan</th>
+                      <th scope="col">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="purchase-rows"></tbody>
+                </table>
+              </div>
+              <p>Subtotal dan cadangan pada tabel dihitung untuk tiap transaksi. Total anggaran memakai angka sebelum pembulatan.</p>
             </details>
+            <button id="panel-evaluation" class="panel-link">Lihat evaluasi model →</button>
           </article>
         </div>
         <details id="own">
@@ -139,7 +158,7 @@
       <section id="evaluation" hidden>
         <div class="title">
           <div class="label">UJI KRONOLOGIS &nbsp; / &nbsp; 2023</div>
-          <h1>Seberapa dekat prediksinya?</h1>
+          <h1 id="evaluation-title" tabindex="-1">Seberapa dekat prediksinya?</h1>
           <p>
             Model belajar dari 2020–2021. MAE validasi 2022 menentukan pilihan
             sebelum evaluasi pada 253 tanggal acuan tahun 2023.
