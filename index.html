@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CabaiKita · Simulasi harga Bengkulu</title>
+    <link rel="stylesheet" href="static/style.css" />
+    <script defer src="static/data.js"></script>
+    <script defer src="static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <svg width="42" height="42" viewBox="0 0 50 50" aria-hidden="true">
+            <path
+              d="M4 42C17 44 39 38 41 21Q41 9 29 13C21 15 28 31 4 40Z"
+              fill="#e4442f"
+            />
+            <path
+              d="M29 14Q29 8 35 11Q36 2 46 3L46 7Q39 6 39 13Q44 14 42 23L37 17L33 20L33 15Z"
+              fill="#136449"
+            />
+            <path
+              d="M29 21Q27 31 18 36"
+              stroke="#ffb49a"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              fill="none"
+            /></svg
+          >CabaiKita
+        </div>
+        <nav>
+          <button id="home" aria-pressed="true">Simulasi</button
+          ><button id="about" aria-pressed="false">Evaluasi model</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="sim">
+        <div class="row title">
+          <div>
+            <div class="label">BENGKULU &nbsp; / &nbsp; UMKM KULINER</div>
+            <h1>Harga cabai merah keriting</h1>
+            <p>Estimasi harga rata-rata untuk lima pencatatan berikutnya.</p>
+          </div>
+          <div>
+            <label for="date">Tanggal acuan · simulasi historis</label>
+            <div class="chooser">
+              <button id="prev" aria-label="Tanggal sebelumnya">‹</button
+              ><select id="date"></select
+              ><button id="next" aria-label="Tanggal berikutnya">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="box">
+            <div class="row">
+              <h2>Prediksi harga</h2>
+              <span class="tag">Ridge · Rp/kg</span>
+            </div>
+            <div class="rate">
+              <strong id="pred"></strong><span id="delta"></span>
+            </div>
+            <p id="last"></p>
+            <div id="plot"></div>
+            <div class="key">
+              <span>Harga tercatat</span><span>Prediksi rata-rata</span
+              ><span id="legend" hidden>Realisasi</span>
+            </div>
+            <div id="detail">
+              <button id="reveal" aria-expanded="false">
+                Bandingkan dengan realisasi
+              </button>
+              <div id="actual" hidden></div>
+            </div>
+          </article>
+          <article class="box panel">
+            <h2>Anggaran belanja</h2>
+            <p>Bagi pembelian sama rata untuk lima kali belanja.</p>
+            <label for="kg">Total kebutuhan cabai (kg)</label>
+            <div class="quantity">
+              <button id="minus" aria-label="Kurangi setengah kilogram">
+                −</button
+              ><input
+                type="number"
+                min="0.1"
+                max="1000"
+                step="0.1"
+                id="kg"
+                value="10"
+                required
+              /><button id="plus" aria-label="Tambah setengah kilogram">
+                +
+              </button>
+            </div>
+            <div id="per"></div>
+            <div class="line"><span>Estimasi biaya</span><b id="cost"></b></div>
+            <div class="line">
+              <label for="buffer"
+                ><input type="checkbox" id="buffer" checked /> Cadangan</label
+              ><b id="extra"></b>
+            </div>
+            <div class="total" aria-live="polite">
+              Total anggaran<strong id="total"></strong>
+            </div>
+            <p id="explain"></p>
+          </article>
+        </div>
+        <details id="own">
+          <summary>Simulasikan dengan 21 harga sendiri</summary>
+          <p>
+            Masukkan 21 harga positif dalam rupiah per kg, dari yang terlama
+            hingga terbaru. Pisahkan dengan spasi atau baris baru, tanpa tanda
+            ribuan. Model dilatih pada data lama. Hasil di luar periode uji
+            belum dievaluasi.
+          </p>
+          <textarea
+            id="values"
+            rows="3"
+            aria-label="Daftar 21 harga"
+          ></textarea>
+          <div class="actions">
+            <button id="use">Hitung harga sendiri</button
+            ><button id="reset">Kembali ke data Bengkulu</button>
+          </div>
+          <p id="error" role="alert"></p>
+        </details>
+      </section>
+      <section id="evaluation" hidden>
+        <div class="title">
+          <div class="label">UJI KRONOLOGIS &nbsp; / &nbsp; 2023</div>
+          <h1>Seberapa dekat prediksinya?</h1>
+          <p>
+            Model belajar dari 2020–2021. MAE validasi 2022 menentukan pilihan
+            sebelum evaluasi pada 253 tanggal acuan tahun 2023.
+          </p>
+        </div>
+        <article class="box">
+          <h2>Kesalahan prediksi per kilogram</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metode</th>
+                  <th>MAE validasi</th>
+                  <th>MAE uji</th>
+                  <th>RMSE uji</th>
+                  <th>MAPE uji</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Harga terakhir</td>
+                  <td>Rp3.652</td>
+                  <td>Rp3.010</td>
+                  <td>Rp4.360</td>
+                  <td>6,99%</td>
+                </tr>
+                <tr class="picked">
+                  <td>Ridge · terpilih</td>
+                  <td>Rp3.216</td>
+                  <td>Rp2.766</td>
+                  <td>Rp4.259</td>
+                  <td>6,34%</td>
+                </tr>
+                <tr>
+                  <td>Random Forest</td>
+                  <td>Rp3.346</td>
+                  <td>Rp2.762</td>
+                  <td>Rp4.170</td>
+                  <td>6,49%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            MAE menunjukkan rata-rata selisih absolut. RMSE memberi bobot lebih
+            pada kesalahan besar. MAPE menyatakan kesalahan absolut dalam
+            persen. Semakin rendah, semakin baik.
+          </p>
+          <img
+            src="hasil/04_uji.png"
+            alt="Selisih prediksi dan harga aktual membesar menjelang akhir 2023."
+          />
+          <h2>Apakah anggarannya cukup?</h2>
+          <p>
+            Biaya berdasarkan Ridge saja cukup pada 122 dari 253 skenario.
+            Dengan cadangan Rp5.781/kg, jumlahnya naik menjadi 232.
+            Konsekuensinya, rata-rata dana tersisa naik dari Rp1.128 menjadi
+            Rp5.603 per kg, termasuk nol saat kurang. Harga terakhir dengan
+            cadangannya sendiri cukup pada 226 skenario.
+          </p>
+          <p>
+            Cadangan berasal dari persentil ke-90 selisih aktual dikurangi
+            prediksi pada validasi. Jendela uji saling bertumpang tindih. Hasil
+            ini tidak menjamin kecukupan belanja di masa depan.
+          </p>
+          <button id="fail">Coba kasus lonjakan 25 Oktober</button>
+        </article>
+      </section>
+      <footer>
+        Data historis Bengkulu 2020–2023 ·
+        <a href="https://mubarakfadhlul.r-universe.dev/ifpd/doc/manual.html"
+          >ifpd 0.1.0</a
+        >
+        · Harga pasar saat ini dapat berbeda.
+      </footer>
+    </main>
+  </body>
+</html>
