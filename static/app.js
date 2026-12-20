@@ -113,6 +113,10 @@ function update() {
     ? rp(Math.round(total) - Math.round(kg * pred))
     : "—";
   $("total").textContent = ok ? rp(total) : "—";
+  const kgText = ok ? kg.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "";
+  $("cost-formula").textContent = ok ? rp(pred) + "/kg × " + kgText + " kg ≈ " + rp(kg * pred) : "Masukkan jumlah kg yang valid.";
+  $("reserve-formula").textContent = ok ? rp(extra) + "/kg × " + kgText + " kg ≈ " + rp(kg * extra) : "—";
+  $("purchase-total").textContent = ok ? rp(total / 5) + " (termasuk cadangan jika aktif)" : "—";
   if (custom) {
     $("explain").textContent = extra
       ? "Cadangan memakai galat validasi Bengkulu 2022. Kecukupan untuk harga masukan sendiri belum diuji."

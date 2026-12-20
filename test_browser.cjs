@@ -33,6 +33,12 @@ const { chromium } = require("playwright"),
     );
     console.log("Selisih maksimum", dif);
     assert(dif < 0.00001);
+    await page.click(".breakdown summary");
+    assert((await page.innerText("#cost-formula")).includes("554.942"));
+    assert((await page.innerText("#purchase-total")).includes("122.550"));
+    await page.uncheck("#buffer");
+    assert((await page.innerText("#reserve-formula")).includes("Rp0"));
+    await page.check("#buffer");
     await page.click("#reveal");
     console.log(await page.innerText("#actual"));
     assert((await page.innerText("#actual")).includes("52.810"));
@@ -44,7 +50,7 @@ const { chromium } = require("playwright"),
     await page.click("#fail");
     console.log(await page.innerText("#actual"));
     await page.click("#home");
-    await page.click("summary");
+    await page.click("#own summary");
     await page.fill("#values", "oops");
     await page.click("#use");
     assert((await page.innerText("#error")).length > 5);
@@ -59,7 +65,7 @@ const { chromium } = require("playwright"),
     await page.click("#reset");
     await page.click("#next");
     await page.click("#prev");
-    await page.click("summary");
+    await page.click("#own summary");
     await page.setViewportSize({ width: 375, height: 812 });
     assert(
       await page.evaluate(

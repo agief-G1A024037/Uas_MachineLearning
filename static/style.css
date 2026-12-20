@@ -437,3 +437,17 @@ img {
     font-size: 11px;
   }
 }
+
+.breakdown {
+  margin-top: 16px;
+  padding: 12px;
+  background: #ffffff12;
+  border: 1px solid #ffffff38;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.breakdown summary { cursor: pointer; font-weight: 600; }
+.breakdown dl { margin: 12px 0; }
+.breakdown dt { font-weight: 600; margin-top: 10px; }
+.breakdown dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.panel .breakdown p { margin: 10px 0 0; font-size: 13px; }
