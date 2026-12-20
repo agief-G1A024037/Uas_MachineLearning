@@ -51,6 +51,11 @@ const { chromium } = require("playwright"),
     await page.fill("#values", Array(21).fill(40000).join(" "));
     await page.click("#use");
     assert(await page.isHidden("#detail"));
+    assert((await page.innerText("#explain")).includes("belum diuji"));
+    await page.check("#buffer");
+    assert((await page.innerText("#explain")).includes("belum diuji"));
+    await page.uncheck("#buffer");
+    assert((await page.innerText("#explain")).includes("tanpa cadangan"));
     await page.click("#reset");
     await page.click("#next");
     await page.click("#prev");

@@ -113,11 +113,17 @@ function update() {
     ? rp(Math.round(total) - Math.round(kg * pred))
     : "—";
   $("total").textContent = ok ? rp(total) : "—";
-  $("explain").textContent = extra
-    ? "Cadangan " +
-      rp(extra) +
-      "/kg berasal dari galat validasi. Anggaran ini cukup pada 232 dari 253 simulasi tahun 2023."
-    : "Tanpa cadangan, anggaran cukup pada 122 dari 253 simulasi tahun 2023.";
+  if (custom) {
+    $("explain").textContent = extra
+      ? "Cadangan memakai galat validasi Bengkulu 2022. Kecukupan untuk harga masukan sendiri belum diuji."
+      : "Anggaran memakai prediksi tanpa cadangan. Kecukupannya untuk harga masukan sendiri belum diuji.";
+  } else {
+    $("explain").textContent = extra
+      ? "Cadangan " +
+        rp(extra) +
+        "/kg berasal dari galat validasi. Anggaran ini cukup pada 232 dari 253 simulasi tahun 2023."
+      : "Tanpa cadangan, anggaran cukup pada 122 dari 253 simulasi tahun 2023.";
+  }
   if (show) {
     const truth = mean(future),
       rest = total - truth * kg;
